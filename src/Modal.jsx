@@ -99,7 +99,7 @@ export default function Modal({ modal, data, onClose, onSave }) {
         {type === 'account' && <>
           <Field label="Nome da conta" name="name" value={record.name} maxLength={120} />
           <Select label="Tipo de conta" name="type" value={record.type || 'Conta corrente'} options={['Conta corrente', 'Poupança', 'Carteira', 'Outro'].map(item => [item, item])} />
-          <Field label="Saldo inicial (R$)" name="opening" type="number" value={decimal(record.opening_cents)} min="0" step="0.01" />{noteField}
+          <Field label="Saldo inicial (R$)" name="opening" type="number" value={decimal(record.opening_cents)} step="0.01" />{noteField}
           <Select label="Taxa de rendimento" name="yieldRateId" value={yieldRateId} onChange={event => setYieldRateId(event.target.value)} options={data.yield_rates.map(item => [item.id, `${item.name} · ${decimal(item.annual_basis_points)}% a.a.`])} required={false} />
           {yieldRateId && <><Field label="Percentual da taxa (%)" name="yieldMultiplier" type="number" value={record.yield_rate_id ? decimal(record.yield_multiplier_basis_points) : '100.00'} min="0" max="1000" step="0.01" />
             <p className="form-hint wide">Exemplo: 105% de uma taxa de referência de 10% ao ano equivale a 10,5% ao ano. O rendimento usa o saldo da conta às 8h e é creditado a partir desse horário em dias úteis.</p></>}
